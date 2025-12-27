@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>把十二個願望 一起吃掉 🎆</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 這裡是我從你 CodePen CSS 框搬過來的樣式 */
+        :root { --baby-blue: #E3F2FD; --navy-blue: #1A237E; --accent-blue: #5C6BC0; }
+        * { box-sizing: border-box; font-family: 'Noto Sans TC', sans-serif; }
+        body {
+            background-color: var(--baby-blue);
+            background-image: radial-gradient(circle at 10% 10%, #fff 1px, transparent 2px), radial-gradient(circle at 90% 20%, #FFEB3B 2px, transparent 3px), radial-gradient(circle at 50% 15%, #FF8A80 1.5px, transparent 2px), radial-gradient(circle at 20% 80%, #CE93D8 2px, transparent 3px);
+            background-size: 200px 200px; color: var(--navy-blue); margin: 0; padding: 20px; display: flex; justify-content: center;
+        }
+        .container { max-width: 500px; width: 100%; text-align: center; }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 25px; }
+        .countdown-container { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(5px); padding: 20px; border-radius: 20px; border: 2px solid var(--navy-blue); margin-bottom: 20px; }
+        #countdown-timer { font-size: 1.5rem; font-weight: 900; margin: 10px 0; }
+        .map-box { background: #fff; border: 2px dashed var(--navy-blue); border-radius: 15px; padding: 15px; margin-bottom: 20px; }
+        .map-visual { font-weight: bold; color: var(--accent-blue); margin: 10px 0; }
+        .nav-buttons { display: flex; gap: 10px; margin-bottom: 25px; }
+        button { flex: 1; padding: 15px; border-radius: 50px; background: var(--navy-blue); color: #fff; border: none; font-size: 1.1rem; font-weight: 500; cursor: pointer; }
+        .content-section { display: none; text-align: left; }
+        .content-section.active { display: block; animation: fadeIn 0.4s; }
+        .rest-line { border: none; border-top: 2px dashed var(--accent-blue); margin: 45px 0; position: relative; overflow: visible; }
+        .rest-line::after { content: attr(data-content); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--baby-blue); padding: 0 15px; color: var(--accent-blue); font-weight: bold; font-size: 0.9rem; white-space: nowrap; z-index: 10; }
+        details { background: #fff; margin-bottom: 12px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; }
+        summary { padding: 18px; font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+        summary::after { content: '▼'; opacity: 0.3; }
+        .details-content { padding: 15px 18px; border-top: 1px solid #f0f0f0; line-height: 1.8; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>把十二個願望 一起吃掉 🎆</h1>
+        <div class="countdown-container">
+            <p>距離出發還有</p>
+            <div id="countdown-timer">計算中...</div>
+            <p style="font-size:0.8rem; opacity:0.7;">2025/12/31 10:00 出發</p>
+        </div>
+        <div class="map-box">
+            <p>📍 騎行：樹林區 ➔ 濱海 ➔ 礁溪</p>
+            <div class="map-visual">🏠 樹林 ➔ ➔ 🌊 濱海 ➔ ➔ 🏨 礁溪</div>
+            <p style="font-size:0.8rem;">預計抵達：14:30 以前</p>
+        </div>
+        <div class="nav-buttons">
+            <button onclick="showSection('itinerary')">📍 行程</button>
+            <button onclick="showSection('list')">📝 清單</button>
+        </div>
+        <div id="itinerary" class="content-section active">
+            <h2>🗓️ 12/31 行程</h2>
+            <details><summary>☕ 第一站 📍 灆咖啡</summary><div class="details-content">📌 宜蘭縣頭城鎮濱海路七段350號<br>💰 低消：$150/人 | ⏱️ 停留：1h</div></details>
+            <details><summary>🥟 第二站 📍 正好鮮肉小籠包</summary><div class="details-content">📌 宜蘭縣礁溪鄉仁愛路122號<br>💰 $100/籠</div></details>
+            <details><summary>🏨 第三站 📍 山多利大飯店</summary><div class="details-content">🔑 15:00 才可入住</div></details>
+            <hr class="rest-line" data-content="💤 休息 3 小時">
+            <details><summary>🏮 第四站 📍 東門夜市吃喝</summary><div class="details-content">💡 記得買酒/下酒菜/仙女棒<br>🕙 22:00 前回到民宿</div></details>
+            <h2 style="margin-top:40px;">🗓️ 1/1 行程</h2>
+            <details><summary>🥯 8:00 起床吃早餐</summary><div class="details-content">🍽️ 早餐時段 7:00-10:00</div></details>
+            <hr class="rest-line" data-content="🔑 10:30 準時退房">
+            <details><summary>🦙 第一站 📍 蘭陽動植物王國</summary><div class="details-content">📌 宜蘭縣壯圍鄉紅葉路62-13號<br>🎟️ $280/人</div></details>
+            <details><summary>🐟 第二站 📍 泰烤魚餐廳</summary><div class="details-content">📌 宜蘭縣礁溪鄉白雲一路28巷1之2號<br>💵 人均：$400-600</div></details>
+            <details><summary>🎁 第三站 📍 奕順軒-礁溪店</summary><div class="details-content">📌 宜蘭縣礁溪鄉礁溪路五段96號</div></details>
+        </div>
+        <div id="list" class="content-section">
+            <h2>📋 準備清單</h2>
+            <details><summary>💵 文件金錢</summary><div class="details-content">💰 現金 $3000+ / 🪪 證件</div></details>
+            <details><summary>👕 衣物配件</summary><div class="details-content">🧥 換洗、外套、雨具、鞋子、泳衣</div></details>
+            <details><summary>🪥 盥洗個人</summary><div class="details-content">🧼 牙刷、洗沐、保養、隱眼</div></details>
+            <details><summary>🔌 3C 電子</summary><div class="details-content">🔋 手機、充電器、行充</div></details>
+            <details><summary>💊 藥品健康</summary><div class="details-content">🩹 常備藥、防蚊、口罩</div></details>
+        </div>
+    </div>
+
+    <script>
+        /* 這裡是我從你 CodePen JS 框搬過來的邏輯 */
+        function showSection(id) { document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function startTimer() {
+            const target = new Date(2025, 11, 31, 10, 0, 0).getTime();
+            const timer = setInterval(() => {
+                const now = new Date().getTime(); const diff = target - now;
+                const el = document.getElementById("countdown-timer");
+                if (!el) return;
+                if (diff <= 0) { el.innerHTML = "🚀 出發！"; clearInterval(timer); return; }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24)), h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)), m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)), s = Math.floor((diff % (1000 * 60)) / 1000);
+                el.innerHTML = `${d}天 ${h}時 ${m}分 ${s}秒`;
+            }, 1000);
+        }
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
